@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .main-content { margin-left: 260px; padding: 40px; }
+        .classifier-box {
+            max-width: 750px; margin: 30px auto; padding: 30px;
+            background: #171b2b; border: 1px solid #30364a;
+            border-radius: 16px; color: white;
+        }
+        textarea {
+            width: 100%; min-height: 130px; padding: 15px;
+            border-radius: 10px; background: #101525;
+            color: white; border: 1px solid #414963;
+            box-sizing: border-box; font-size: 16px;
+        }
+        button {
+            margin-top: 15px; padding: 12px 25px;
+            background: #7667f5; color: white; border: none;
+            border-radius: 8px; cursor: pointer; font-size: 15px;
+        }
+        #result {
+            margin-top: 25px; padding: 20px;
+            background: #101525; border-radius: 10px;
+            line-height: 1.7;
+        }
+        @media(max-width: 800px) {
+            .main-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Message Classification</h1>
+    <p>Automatically classify employee messages into the correct department.</p>
+
+    <div class="classifier-box">
+        <h2>Enter Employee Message</h2>
+
+        <textarea id="message"
+            placeholder="Example: I want to apply for annual leave."></textarea>
+
+        <button id="predictButton" onclick="predictMessage()">Predict Department</button>
+
+        <div id="result">Your prediction will appear here.</div>
+    </div>
+</div>
+
+<script>
+async function predictMessage() {
+    const message = document.getElementById("message").value.trim();
+    const resultBox = document.getElementById("result");
+    const button = document.getElementById("predictButton");
+
+    if (!message) {
+        resultBox.textContent = "Please enter a message.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Classifying...";
+    resultBox.textContent = "Analysing your message...";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: message})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Classification failed.");
+        }
+
+        resultBox.innerHTML =
+            "<strong>Message:</strong> " + escapeHTML(data.message) +
+            "<br><br><strong>Predicted Department:</strong> " +
+            "<span style='color:#a99cff;font-size:22px'>" +
+            escapeHTML(data.predicted_team) + "</span>";
+
+    } catch (error) {
+        resultBox.textContent = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Predict Department";
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+    })[char]);
+}
+</script>
+
+</body>
+</html>

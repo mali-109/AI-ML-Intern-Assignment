@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+            <h2>Nexus AI</h2>
+            <span>INTELLIGENCE PLATFORM</span>
+        </div>
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+
+    <a href="/" class="nav-link active">⌂ &nbsp; Overview</a>
+    <a href="/assistant" class="nav-link">✦ &nbsp; AI Knowledge Assistant</a>
+    <a href="/classifier" class="nav-link">◈ &nbsp; Message Classifier</a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <span>Local AI system</span>
+        <span class="online">ONLINE</span>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+            <h1>AI Intelligence Dashboard</h1>
+            <p class="subtitle">Your centralized platform for intelligent knowledge and message analysis.</p>
+        </div>
+        <div class="profile">AI</div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">✦ YOUR AI WORKSPACE</span>
+            <h2>Knowledge meets<br><span>intelligence.</span></h2>
+            <p>Ask questions from company documents, retrieve relevant information, and automatically classify incoming messages.</p>
+            <div class="hero-actions">
+                <a href="/assistant" class="btn-primary">Open AI Assistant →</a>
+                <a href="/classifier" class="btn-secondary">Try Classifier</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="core">✦</div>
+            <div class="orbit-label">LOCAL AI ENGINE</div>
+        </div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <p class="eyebrow">SYSTEM CAPABILITIES</p>
+            <h2>Platform overview</h2>
+        </div>
+        <span class="live-label"><span></span> SYSTEM READY</span>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple">▤</div>
+            <p>Knowledge documents</p>
+            <h3>06</h3>
+            <small>Indexed company documents</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">⌘</div>
+            <p>Embedding dimensions</p>
+            <h3>384</h3>
+            <small>Semantic representation</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">◈</div>
+            <p>Classification teams</p>
+            <h3>04</h3>
+            <small>IT · HR · Finance · Other</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">✧</div>
+            <p>AI language model</p>
+            <h3 class="model-name">Qwen 2.5</h3>
+            <small>Running locally with Ollama</small>
+        </div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <p class="eyebrow">QUICK ACCESS</p>
+            <h2>Explore your tools</h2>
+        </div>
+    </section>
+
+    <section class="tools-grid">
+        <a href="/assistant" class="tool-card">
+            <div class="tool-icon">✦</div>
+            <h3>AI Knowledge Assistant</h3>
+            <p>Ask questions and get context-aware answers from internal company documents.</p>
+            <span>Launch assistant →</span>
+        </a>
+
+        <a href="/classifier" class="tool-card">
+            <div class="tool-icon">◈</div>
+            <h3>Message Classifier</h3>
+            <p>Automatically identify whether a message belongs to IT, HR, Finance or Other.</p>
+            <span>Launch classifier →</span>
+        </a>
+    </section>
+
+    <footer class="footer">
+        Nexus AI Intelligence Platform <span>•</span> Powered by Flask, RAG and Machine Learning
+    </footer>
+
+</main>
+</body>
+</html>

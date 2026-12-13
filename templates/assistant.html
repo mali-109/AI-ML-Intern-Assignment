@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+
+        .assistant-box {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #171b2b;
+            border: 1px solid #30364a;
+            border-radius: 16px;
+            color: #fff;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #101525;
+            color: white;
+            border: 1px solid #414963;
+            box-sizing: border-box;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #7667f5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #answer {
+            margin-top: 25px;
+            padding: 20px;
+            background: #101525;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .sources {
+            color: #a9b5d0;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .sources ul {
+            padding-left: 22px;
+        }
+
+        .sources li {
+            margin-bottom: 6px;
+        }
+
+        .source-heading {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        @media(max-width: 800px) {
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <h1>AI Knowledge Assistant</h1>
+
+    <p>
+        Ask questions about company policies, IT support,
+        expenses and documents.
+    </p>
+
+    <div class="assistant-box">
+
+        <h2>Ask Your Question</h2>
+
+        <textarea
+            id="question"
+            placeholder="Example: What is the casual leave policy for 2026?">
+        </textarea>
+
+        <button id="askButton" onclick="askQuestion()">
+            Ask Assistant
+        </button>
+
+        <div id="answer">
+            Your answer will appear here.
+        </div>
+
+        <div class="sources" id="sources"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// --------------------------------------------------
+// 1. HTML ESCAPING FOR SAFE DISPLAY
+// --------------------------------------------------
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+
+// --------------------------------------------------
+// 2. EXTRACT SOURCE NAME FROM DIFFERENT FORMATS
+// --------------------------------------------------
+
+function getSourceName(source) {
+
+    if (typeof source === "string") {
+        return source;
+    }
+
+    if (source && typeof source === "object") {
+
+        return (
+            source.source ||
+            source.filename ||
+            source.file ||
+            source.document ||
+            source.name ||
+            source.metadata?.source ||
+            source.metadata?.filename ||
+            "Unknown document"
+        );
+
+    }
+
+    return "Unknown document";
+
+}
+
+
+// --------------------------------------------------
+// 3. DISPLAY SOURCE DOCUMENTS
+// --------------------------------------------------
+
+function displaySources(sources) {
+
+    const sourcesBox = document.getElementById("sources");
+
+    sourcesBox.innerHTML = "";
+
+    if (!Array.isArray(sources) || sources.length === 0) {
+
+        sourcesBox.textContent = "No source documents returned.";
+        return;
+
+    }
+
+    const heading = document.createElement("div");
+    heading.className = "source-heading";
+    heading.textContent = "Source Documents:";
+
+    const list = document.createElement("ul");
+
+    sources.forEach(source => {
+
+        const filename = getSourceName(source);
+
+        const item = document.createElement("li");
+        item.textContent = filename;
+
+        list.appendChild(item);
+
+    });
+
+    sourcesBox.appendChild(heading);
+    sourcesBox.appendChild(list);
+
+}
+
+
+// --------------------------------------------------
+// 4. ASK QUESTION TO RAG API
+// --------------------------------------------------
+
+async function askQuestion() {
+
+    const question = document
+        .getElementById("question")
+        .value.trim();
+
+    const answerBox = document.getElementById("answer");
+    const sourcesBox = document.getElementById("sources");
+    const button = document.getElementById("askButton");
+
+    if (!question) {
+
+        answerBox.textContent = "Please enter a question.";
+        sourcesBox.textContent = "";
+
+        return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = "Thinking...";
+
+    answerBox.textContent =
+        "Searching documents and generating an answer...";
+
+    sourcesBox.textContent = "";
+
+    try {
+
+        const response = await fetch("/ask", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                question: question
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "Something went wrong."
+            );
+
+        }
+
+        // Display AI-generated answer
+        answerBox.textContent =
+            data.answer || "No answer returned.";
+
+        // Display source filenames
+        displaySources(data.sources);
+
+    }
+
+    catch (error) {
+
+        answerBox.textContent =
+            "Error: " + error.message;
+
+    }
+
+    finally {
+
+        button.disabled = false;
+        button.textContent = "Ask Assistant";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

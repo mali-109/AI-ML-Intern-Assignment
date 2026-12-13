@@ -1,0 +1,7 @@
+venv/
+AI_ML_Intern_Assignment/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

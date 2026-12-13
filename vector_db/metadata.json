@@ -1,0 +1,32 @@
+[
+    {
+        "source": "it_helpdesk_guide.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # IT Helpdesk Guide ## Password reset Reset your password from the self-service portal. After 5 wrong attempts the account locks for 30 minutes. ## Laptop issues Raise a ticket. Priority 1 (cannot work at all) gets a response in 1 hour. Priority 2 gets a response in 4 working hours. Priority 3 gets a response in 2 working days. ## Software installation Only the IT team installs licensed software. Requests need manager approval. ## Lost device Report a lost laptop or phone to the helpdesk within 2 hours."
+    },
+    {
+        "source": "leave_policy_2024.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # Northwind Demo Co: Leave Policy (2024) ## Casual leave Employees get 8 days of casual leave per calendar year. Unused casual leave lapses on 31 December. ## Sick leave Employees get 6 days of sick leave per year. A medical certificate is needed for more than 3 days in a row. ## Carry forward Earned leave up to 15 days can be carried forward."
+    },
+    {
+        "source": "leave_policy_2026.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # Northwind Demo Co: Leave Policy (2026) This policy replaces the 2024 policy from 1 January 2026. ## Casual leave Employees get 12 days of casual leave per calendar year. Unused casual leave lapses on 31 December. ## Sick leave Employees get 8 days of sick leave per year. A medical certificate is needed for more than 2 days in a row. ## Carry forward Earned leave up to 30 days can be carried forward. ## Interns Interns get 1 day of leave per completed month. It cannot be carried forward."
+    },
+    {
+        "source": "product_faq.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # DeskTrack Product FAQ ## What is DeskTrack? A ticketing tool for small teams. ## Plans Starter supports up to 10 users. Team supports up to 50 users. Business has no user limit. ## Data backup Backups run every night and are kept for 30 days. ## File size Attachments can be up to 25 MB each."
+    },
+    {
+        "source": "travel_expense_policy.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # Travel and Expense Policy ## Hotel limits per night Metro cities: INR 4,500. Other cities: INR 3,000. ## Meals Up to INR 800 per day of travel. ## Claims Submit claims within 15 days of return. Claims above INR 500 need a receipt. Late claims need approval from the department head."
+    },
+    {
+        "source": "vendor_notice.md",
+        "chunk_id": 0,
+        "text": "Fictional test data for an internship assignment. Company, people and rules are invented. # Vendor Notice: Stationery Supplier Change From next quarter, stationery orders go to a new supplier. Place orders by the 20th of each month."
+    }
+]
